@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+outputs/
+/data/
+/sim/
+/checkpoints/
+/runs/
+/results/
+/bench2dex-stats/
+/hand-assets/
+/robot_poses.npz
+/paired.npz

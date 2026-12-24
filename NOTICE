@@ -1,0 +1,9 @@
+Ego2Dex
+
+The video and action model incorporates code from OpenWAM, Wan and
+DiffSynth-Studio, distributed under the Apache License, Version 2.0.
+The Ego2Dex implementation adapts the model to egocentric pretraining,
+hand articulation latents and robot post-training.
+
+Hand retargeting adapts dex-retargeting. Its license is included in
+src/ego2dex/retargeting/licenses/dex-retargeting.txt.

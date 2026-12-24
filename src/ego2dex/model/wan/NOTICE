@@ -1,0 +1,4 @@
+This package contains the Wan transformer, video VAE and UMT5 encoder
+adapted for Ego2Dex from OpenWAM, revision 7c5861e45cfe1339a0323f0e0b03a3316c37971c.
+OpenWAM's Wan implementation derives from DiffSynth-Studio. These components
+are distributed under the Apache License, Version 2.0, included in LICENSE.

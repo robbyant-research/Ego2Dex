@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ego2dex"
+version = "0.1.0"
+description = "Egocentric pretraining for dexterous robot manipulation"
+readme = "README.md"
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "NOTICE", "src/ego2dex/retargeting/licenses/dex-retargeting.txt"]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.7", "torchvision", "safetensors", "transformers>=4.49,<5",
+    "huggingface-hub>=0.34,<1", "sentencepiece", "ftfy", "einops", "numpy", "scipy", "Pillow",
+    "h5py", "pyarrow", "PyYAML",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+video = ["torchcodec"]
+retarget = ["pin>=3.3", "nlopt>=2.8"]
+
+[tool.setuptools.package-data]
+"ego2dex.data" = ["reference/*/*.json"]
+"ego2dex.model" = ["LICENSE.openwam", "wan/LICENSE", "wan/NOTICE"]
+"ego2dex.retargeting" = ["*.json", "licenses/*"]

@@ -1,0 +1,889 @@
+{
+  "sharpa": {
+    "hand_id": "sharpa_right",
+    "joint_names": [
+      "right_thumb_CMC_FE",
+      "right_thumb_CMC_AA",
+      "right_thumb_MCP_FE",
+      "right_thumb_MCP_AA",
+      "right_thumb_IP",
+      "right_index_MCP_FE",
+      "right_index_MCP_AA",
+      "right_index_PIP",
+      "right_index_DIP",
+      "right_middle_MCP_FE",
+      "right_middle_MCP_AA",
+      "right_middle_PIP",
+      "right_middle_DIP",
+      "right_ring_MCP_FE",
+      "right_ring_MCP_AA",
+      "right_ring_PIP",
+      "right_ring_DIP",
+      "right_pinky_CMC",
+      "right_pinky_MCP_FE",
+      "right_pinky_MCP_AA",
+      "right_pinky_PIP",
+      "right_pinky_DIP"
+    ],
+    "rotation": [
+      [
+        -0.052605458549808956,
+        -0.9983232388050796,
+        0.024153190110222735
+      ],
+      [
+        -0.22060344912044244,
+        0.03520676873608982,
+        0.9747279629062295
+      ],
+      [
+        -0.9739439326608739,
+        0.04594773440442648,
+        -0.22208561803091076
+      ]
+    ],
+    "wrist_offset_m": [
+      -0.007826384946183972,
+      -0.005668108853962911,
+      0.009819451339493995
+    ],
+    "points": [
+      {
+        "link": "right_hand_C_MC",
+        "offset": [
+          -0.007826384946183972,
+          -0.005668108853962911,
+          0.009819451339493995
+        ]
+      },
+      {
+        "link": "right_thumb_MC",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_thumb_PP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_thumb_DP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_thumb_fingertip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_index_PP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_index_MP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_index_DP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_index_fingertip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_middle_PP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_middle_MP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_middle_DP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_middle_fingertip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_ring_PP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_ring_MP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_ring_DP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_ring_fingertip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_pinky_PP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_pinky_MP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_pinky_DP",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_pinky_fingertip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "palm_scale": 0.9278331910055542,
+    "finger_scales": [
+      1.4321920759764484,
+      1.2994214791748548,
+      1.2891936056768984,
+      1.3232133234647159,
+      1.7425476238179602
+    ],
+    "scaled_wrist_offset_m": [
+      -0.007162349720083897,
+      -0.005278906505459369,
+      0.015869234532576312
+    ]
+  },
+  "allegro": {
+    "hand_id": "allegro_right",
+    "joint_names": [
+      "joint_0.0",
+      "joint_1.0",
+      "joint_2.0",
+      "joint_3.0",
+      "joint_4.0",
+      "joint_5.0",
+      "joint_6.0",
+      "joint_7.0",
+      "joint_8.0",
+      "joint_9.0",
+      "joint_10.0",
+      "joint_11.0",
+      "joint_12.0",
+      "joint_13.0",
+      "joint_14.0",
+      "joint_15.0"
+    ],
+    "rotation": [
+      [
+        -0.048715139726698456,
+        -0.9982758638285403,
+        -0.032743470475657614
+      ],
+      [
+        -0.13606841704016237,
+        -0.025843865045970405,
+        0.9903622976081381
+      ],
+      [
+        -0.9895009959800913,
+        0.05270098990405859,
+        -0.13457482906375773
+      ]
+    ],
+    "wrist_offset_m": [
+      -0.00793640144038917,
+      -0.00900313099544516,
+      -0.0719073600254175
+    ],
+    "points": [
+      {
+        "link": "base_link",
+        "offset": [
+          -0.00793640144038917,
+          -0.00900313099544516,
+          -0.0719073600254175
+        ]
+      },
+      {
+        "link": "link_12.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_14.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_15.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_15.0_tip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_1.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_2.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_3.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_3.0_tip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_5.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_6.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_7.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_7.0_tip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_9.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_10.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_11.0",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "link_11.0_tip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "palm_scale": 1.8798613506942545,
+    "finger_scales": [
+      1.6664310720034514,
+      1.4808399101523844,
+      1.4691804555636578,
+      1.507949732934003
+    ],
+    "scaled_wrist_offset_m": [
+      -0.01491933433138181,
+      -0.016924637993574843,
+      -0.14886979029734218
+    ]
+  },
+  "shadow": {
+    "hand_id": "shadow_right",
+    "joint_names": [
+      "FFJ4",
+      "FFJ3",
+      "FFJ2",
+      "FFJ1",
+      "MFJ4",
+      "MFJ3",
+      "MFJ2",
+      "MFJ1",
+      "RFJ4",
+      "RFJ3",
+      "RFJ2",
+      "RFJ1",
+      "LFJ5",
+      "LFJ4",
+      "LFJ3",
+      "LFJ2",
+      "LFJ1",
+      "THJ5",
+      "THJ4",
+      "THJ3",
+      "THJ2",
+      "THJ1"
+    ],
+    "rotation": [
+      [
+        -0.2187705397916548,
+        0.06769017474874457,
+        0.9734256474748098
+      ],
+      [
+        0.05975804701171595,
+        0.9966478725999282,
+        -0.055874805229038274
+      ],
+      [
+        -0.9739447760199824,
+        0.04594625430349944,
+        -0.22208222571575745
+      ]
+    ],
+    "wrist_offset_m": [
+      -0.005090381782200844,
+      0.009371954126871819,
+      0.010069420966126397
+    ],
+    "points": [
+      {
+        "link": "palm",
+        "offset": [
+          -0.005090381782200844,
+          0.009371954126871819,
+          0.010069420966126397
+        ]
+      },
+      {
+        "link": "thproximal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "thmiddle",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "thdistal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "thtip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "ffproximal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "ffmiddle",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "ffdistal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "fftip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "mfproximal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "mfmiddle",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "mfdistal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "mftip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "rfproximal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "rfmiddle",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "rfdistal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "rftip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "lfproximal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "lfmiddle",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "lfdistal",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "lftip",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "palm_scale": 0.9942434269843081,
+    "finger_scales": [
+      1.0566130608013233,
+      1.1936241089389497,
+      1.1842260599001777,
+      1.2154758552616651,
+      1.6006714434828204
+    ],
+    "scaled_wrist_offset_m": [
+      -0.005061078631240609,
+      0.009318003788640766,
+      0.010551997811999819
+    ]
+  },
+  "wuji": {
+    "hand_id": "wuji_right",
+    "joint_names": [
+      "right_finger1_joint1",
+      "right_finger1_joint2",
+      "right_finger1_joint3",
+      "right_finger1_joint4",
+      "right_finger2_joint1",
+      "right_finger2_joint2",
+      "right_finger2_joint3",
+      "right_finger2_joint4",
+      "right_finger3_joint1",
+      "right_finger3_joint2",
+      "right_finger3_joint3",
+      "right_finger3_joint4",
+      "right_finger4_joint1",
+      "right_finger4_joint2",
+      "right_finger4_joint3",
+      "right_finger4_joint4",
+      "right_finger5_joint1",
+      "right_finger5_joint2",
+      "right_finger5_joint3",
+      "right_finger5_joint4"
+    ],
+    "rotation": [
+      [
+        0.06887927807707699,
+        -0.9959155428741651,
+        0.058377020421035146
+      ],
+      [
+        -0.17724510423504117,
+        0.04536843494050107,
+        0.9831204799696521
+      ],
+      [
+        -0.9817534405726778,
+        -0.07806366999255655,
+        -0.17339620915984044
+      ]
+    ],
+    "wrist_offset_m": [
+      -0.0032816973351267797,
+      -0.004503041344529187,
+      0.004704390650373799
+    ],
+    "points": [
+      {
+        "link": "right_palm_link",
+        "offset": [
+          -0.0032816973351267797,
+          -0.004503041344529187,
+          0.004704390650373799
+        ]
+      },
+      {
+        "link": "right_finger1_link2",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger1_link3",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger1_link4",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger1_tip_link",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger2_link2",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger2_link3",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger2_link4",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger2_tip_link",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger3_link2",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger3_link3",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger3_link4",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger3_tip_link",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger4_link2",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger4_link3",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger4_link4",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger4_tip_link",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger5_link2",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger5_link3",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger5_link4",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "link": "right_finger5_tip_link",
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "palm_scale": 0.9923805159582626,
+    "finger_scales": [
+      1.0342404956828868,
+      1.2431848941120702,
+      1.2333961404620812,
+      1.265951195197467,
+      1.6671284007539937
+    ],
+    "scaled_wrist_offset_m": [
+      -0.0032922332089886466,
+      -0.004490713522429553,
+      0.005348080660835405
+    ]
+  }
+}
