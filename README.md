@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://robbyant-research.github.io/Ego2Dex"><img alt="Project website" src="https://img.shields.io/badge/Project-Website-blue"></a>
-  <img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-Paper-B31B1B?logo=arxiv&amp;logoColor=white">
+  <a href="https://arxiv.org/abs/2612.39252v1"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-Paper-B31B1B?logo=arxiv&amp;logoColor=white"></a>
   <img alt="Code on GitHub" src="https://img.shields.io/badge/GitHub-Code-181717?logo=github&amp;logoColor=white">
   <img alt="Models on Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface&amp;logoColor=white">
 </p>
@@ -393,14 +393,17 @@ The original Ego2Dex code is released under the [Apache License 2.0](./LICENSE).
 
 ## Citation
 
-If you use Ego2Dex in your research, please cite our paper.
+If you use Ego2Dex in your research, please cite [our paper](https://arxiv.org/abs/2612.39252v1).
 
 ```bibtex
 @misc{fan2026ego2dex,
-  title = {{Ego2Dex}: Learning Dexterous Manipulation through Shared Human--Robot Hand Latents},
-  author = {Fan, Qingyu and Wang, Yong and Zhou, Lei and Hao, Jinkun and Wang, Tianyu and
-            Zeng, Yanhong and Zheng, Kecheng and Zhu, Xing and Shen, Yujun and Wu, Zuxuan},
+  title = {{Ego2Dex}: Learning Dexterous Manipulation through Shared Human-Robot Hand Latents},
+  author = {Qingyu Fan and Yong Wang and Lei Zhou and Jinkun Hao and Tianyu Wang and
+            Yanhong Zeng and Kecheng Zheng and Xing Zhu and Yujun Shen and Zuxuan Wu},
   year = {2026},
-  url = {https://robbyant-research.github.io/Ego2Dex/}
+  eprint = {2612.39252},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.39252}
 }
 ```
