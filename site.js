@@ -38,7 +38,6 @@
       const next = dialog.querySelector("[data-release-next]");
       next.textContent = info.next;
       next.href = info.href;
-      next.hidden = info.href.endsWith(".pdf") && !document.querySelector('a.resource[href$=".pdf"]:not([hidden])');
       if (info.href.endsWith(".pdf")) {
         next.target = "_blank";
         next.rel = "noopener";
