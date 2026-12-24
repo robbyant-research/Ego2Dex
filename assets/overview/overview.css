@@ -1,0 +1,102 @@
+.hand-study {
+  --pose-frame: 0%;
+  --study-ink: #243039;
+  --study-secondary: #59656b;
+  --study-line: #dae0e1;
+  --study-blue: #1f668e;
+  container-type: inline-size;
+  margin: 0;
+  color: var(--study-ink);
+}
+.hand-study *, .hand-study *::after { box-sizing: border-box; }
+.hand-study__clips { display: flex; flex-wrap: wrap; gap: 2px 18px; border-bottom: 1px solid var(--study-line); }
+.hand-study__clips label { min-height: 32px; white-space: normal; }
+.hand-study__plate {
+  display: grid;
+  grid-template-columns: minmax(0,1.62fr) repeat(5,minmax(0,1fr));
+  align-items: end;
+  padding-block: clamp(12px,2vw,27px) 15px;
+  column-gap: clamp(3px,.7vw,11px);
+  background: white;
+}
+.hand-study__plate > div { min-width: 0; }
+.hand-study__photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 6px;
+  background: center 0% / 100% 900% no-repeat url("ego-rgb.webp");
+}
+.hand-study__pose {
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+  background: var(--hand-x,0%) var(--pose-frame,0%) / 1500% var(--pose-height,1100%) no-repeat url("hand-poses.webp");
+  /* Neutralize the atlas's light-gray studio backdrop on the white figure. */
+  filter: contrast(1.08);
+}
+.hand-study__pose[data-hand="1"] { --hand-x: 7.142857%; }
+.hand-study__pose[data-hand="2"] { --hand-x: 14.285714%; }
+.hand-study__pose[data-hand="3"] { --hand-x: 21.428571%; }
+.hand-study__pose[data-hand="4"] { --hand-x: 28.571429%; }
+.hand-study__name {
+  display: block;
+  color: var(--study-ink);
+  text-align: center;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 540;
+  letter-spacing: -.01em;
+}
+.hand-study__observation .hand-study__name { text-align: left; }
+.hand-study__human .hand-study__name { color: #914820; }
+.hand-study__instruments {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.58fr);
+  gap: clamp(20px,5vw,80px);
+  border-block: 1px solid var(--study-line);
+  min-height: 54px;
+  align-items: center;
+  padding-block: 3px;
+}
+.hand-study__latent, .hand-study__transport {
+  display: flex; align-items: center; gap: min(1.5vw,18px); min-width: 0;
+}
+.hand-study__latent > span { color: var(--study-secondary); font-size: .82rem; white-space: nowrap; }
+.hand-study__plot { display: block; height: 44px; min-width: 0; width: 100%; max-width: 270px; }
+.hand-study__plot line { stroke: #a9bcc5; stroke-width: 1; }
+.hand-study__plot rect { fill: var(--study-blue); }
+.hand-study__transport button {
+  display: flex; align-items: center; justify-content: start; gap: 7px; flex: none;
+  width: 61px; min-height: 36px; margin: 0; padding: 0 2px;
+  color: var(--study-ink); border: 0; border-radius: 0; background: transparent;
+  font-family: inherit; font-size: .82rem; font-weight: 580; cursor: pointer;
+}
+.hand-study__transport button:hover { color: var(--study-blue); }
+.hand-study [data-icon] { width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; }
+.hand-study [data-playing="true"] [data-icon] { width: 8px; height: 10px; border: 0; border-inline: 3px solid currentColor; }
+.hand-study input[type="range"] { width: 100%; min-width: 24px; margin: 0; height: 34px; accent-color: #344f5f; cursor: pointer; }
+.hand-study__transport output { white-space: nowrap; color: var(--study-secondary); font: .75rem/1.2 ui-monospace,Menlo,monospace; font-variant-numeric: tabular-nums; }
+.hand-study figcaption { margin: 9px 0 0; color: var(--study-secondary); font-size: .82rem; line-height: 1.5; }
+.hand-study :is(button,input):focus-visible { outline: 2px solid var(--study-blue); outline-offset: 3px; }
+
+@container (max-width: 720px) {
+  .hand-study__plate { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px 7px; }
+  .hand-study__observation { grid-column: span 2; }
+  .hand-study__human { grid-column: span 2; }
+  .hand-study__human .hand-study__pose { max-width: 147px; }
+  .hand-study__observation .hand-study__photo { max-width: 270px; }
+  .hand-study__instruments { gap: 22px; grid-template-columns: 1fr 1.25fr; }
+  .hand-study__latent, .hand-study__transport { gap: 8px; }
+}
+@container (max-width: 480px) {
+  .hand-study__plate { padding-block: 8px 10px; column-gap: 2px; }
+  .hand-study__human .hand-study__pose { max-width: 112px; }
+  .hand-study__name { font-size: .79rem; }
+  .hand-study__instruments { grid-template-columns: 1fr; gap: 0; padding-block: 0; }
+  .hand-study__latent { gap: 14px; }
+  .hand-study__plot { height: 34px; max-width: none; }
+  .hand-study__transport { gap: 12px; }
+  .hand-study__transport button { width: 54px; }
+}

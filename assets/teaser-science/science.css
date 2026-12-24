@@ -1,0 +1,81 @@
+/* Positions use the native 1800 × 880 coordinate system of Figure 1. */
+.teaser-canvas .teaser-science-hands {
+  left: 22.33333333%;
+  top: 11.81818182%;
+  width: 44.55555556%;
+  height: 38.40909091%;
+  object-fit: fill;
+}
+
+.teaser-science-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.teaser-science-ink .teaser-flow,
+.teaser-science-ink .teaser-latent-node,
+.teaser-science-ink .teaser-benchmark {
+  opacity: 0;
+  animation-duration: 5.8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-play-state: paused;
+}
+
+[data-motion-state="playing"] .teaser-science-ink .teaser-flow,
+[data-motion-state="playing"] .teaser-science-ink .teaser-latent-node,
+[data-motion-state="playing"] .teaser-science-ink .teaser-benchmark {
+  animation-play-state: running;
+}
+
+.teaser-flow { stroke-width: 4.1; stroke-linecap: round; stroke-dasharray: .19 2; }
+.teaser-flow-input { animation-name: teaser-encode; }
+.teaser-flow-output { animation-name: teaser-decode; }
+.teaser-latent-node { stroke-width: 1.8; }
+.teaser-node-input { animation-name: teaser-human-node; }
+.teaser-node-output { animation-name: teaser-robot-nodes; }
+
+/* All displayed coordinates stay fixed; the benchmark groups take turns in the reading order of the legend. */
+.teaser-benchmark { stroke: #D94B35; animation-name: teaser-radar-group; }
+.teaser-benchmark polyline { stroke-width: 4.2; stroke-linejoin: round; }
+.teaser-benchmark circle { stroke-width: 1.7; }
+.teaser-benchmark-2 { animation-delay: 1.93s; }
+.teaser-benchmark-3 { animation-delay: 3.86s; }
+
+@keyframes teaser-encode {
+  0%, 7% { opacity: 0; stroke-dashoffset: .2; }
+  11% { opacity: .94; }
+  27% { opacity: .94; }
+  31%, 100% { opacity: 0; stroke-dashoffset: -1; }
+}
+
+@keyframes teaser-decode {
+  0%, 35% { opacity: 0; stroke-dashoffset: -1; }
+  41%, 67% { opacity: .9; }
+  73%, 100% { opacity: 0; stroke-dashoffset: .2; }
+}
+
+@keyframes teaser-human-node {
+  0%, 23%, 47%, 100% { opacity: 0; }
+  30%, 37% { opacity: .72; }
+}
+
+@keyframes teaser-robot-nodes {
+  0%, 32%, 55%, 100% { opacity: 0; }
+  38%, 45% { opacity: .72; }
+}
+
+@keyframes teaser-radar-group {
+  0%, 33%, 100% { opacity: 0; }
+  8%, 25% { opacity: .8; }
+}
+
+@media print {
+  .teaser-science-ink,
+  .teaser-canvas .teaser-science-hands { display: none; }
+}

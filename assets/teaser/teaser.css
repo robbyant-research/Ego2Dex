@@ -1,0 +1,21 @@
+.overview-teaser { margin: 0; }
+.teaser-canvas { position: relative; isolation: isolate; width: 100%; background: white; }
+.teaser-canvas img { display: block; width: 100%; height: auto; }
+.teaser-canvas video { position: absolute; display: block; pointer-events: none; border: 0; border-radius: 0; margin: 0; padding: 0; opacity: 0; object-fit: cover; max-width: none; }
+.teaser-canvas video.teaser-ready { opacity: 1; }
+/* Pixel rectangles in the 1800 x 880 Figure 1 master. */
+.teaser-wall { left: .88888889%; top: 9.43181818%; width: 19.33333333%; height: 88.75%; }
+.teaser-canvas .teaser-band { left: 22.22222222%; width: 76.88888889%; object-fit: fill; }
+.teaser-upper { top: 66.59090909%; height: 13.52272727%; }
+.teaser-lower { top: 83.52272727%; height: 11.93181818%; }
+.overview-teaser figcaption { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; margin-top: 5px; color: #596569; font-size: .81rem; }
+.teaser-control { display: inline-flex; gap: .48em; align-items: center; min-height: 30px; margin: 0; padding: 3px 0 3px 8px; border: 0; background: none; color: #48585d; font: 500 13px/1.2 inherit; font-family: inherit; font-weight: 500; font-size: 13px; cursor: pointer; }
+.teaser-control[hidden] { display: none; }
+.teaser-control { flex: none; margin-inline-start: auto; }
+.teaser-control span:first-child { width: 0; height: 0; border-left: 7px solid currentColor; border-block: 4px solid transparent; }
+.teaser-control.is-playing span:first-child { width: 7px; height: 9px; border: 0; border-inline: 2px solid currentColor; }
+.teaser-control:hover { color: #1c3944; text-decoration: underline; }
+
+@media print {
+  .teaser-canvas video, .overview-teaser figcaption { display: none; }
+}

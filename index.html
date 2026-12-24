@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172328">
+  <meta name="description" content="Ego2Dex connects human demonstrations and dexterous robot control through a shared hand articulation space.">
+  <title>Ego2Dex · Learning Dexterous Manipulation through Shared Human–Robot Hand Latents</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ego2Dex · Learning Dexterous Manipulation through Shared Human–Robot Hand Latents">
+  <meta property="og:image" content="assets/hero-film/poster.webp">
+  <link rel="icon" href="assets/hero/favicon.png" type="image/png">
+  <link rel="preload" as="image" href="assets/hero-film/poster.webp">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="assets/teaser/teaser.css">
+  <link rel="stylesheet" href="assets/teaser-science/science.css">
+  <link rel="stylesheet" href="assets/overview/overview.css">
+  <link rel="stylesheet" href="assets/pose-gallery/gallery.css">
+  <link rel="stylesheet" href="assets/architecture/architecture.css">
+  <script defer src="project-info.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="assets/teaser/teaser.js"></script>
+  <script defer src="assets/overview/recordings.js"></script>
+  <script defer src="assets/overview/overview.js"></script>
+  <script defer src="assets/pose-gallery/gallery.js"></script>
+  <script defer src="assets/architecture/architecture.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to research</a>
+<header class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Ego2Dex home"><img src="assets/hero/navigation-mark.webp" width="178" height="36" alt="Ego2Dex"></a>
+    <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" type="button">Menu</button>
+    <nav id="site-nav" aria-label="Project navigation">
+      <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#results">Results</a><a href="#film">Film</a><a href="#citation">BibTeX</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="opening" id="top" aria-labelledby="paper-title">
+    <video class="opening-film" muted loop playsinline preload="none" poster="assets/hero-film/poster.webp" data-video-src="assets/hero-film/hero.mp4" aria-hidden="true" tabindex="-1"></video>
+    <div class="opening-exposure" aria-hidden="true"></div>
+    <div class="opening-copy">
+      <h1 id="paper-title"><span class="project-name">Ego2Dex</span><span class="sr-only">: </span><span class="project-title">Learning Dexterous Manipulation through Shared Human–Robot Hand Latents</span></h1>
+      <a class="watch-link" href="#film"><span class="play-mark" aria-hidden="true"></span> Watch the film</a>
+    </div>
+    <button type="button" class="opening-toggle" aria-label="Play background video" data-playing="false" title="Play background video"><span aria-hidden="true"></span></button>
+  </section>
+
+  <section class="credits" aria-label="Authors, affiliations and resources">
+    <div class="wrap">
+      <p class="author-list"><span>Qingyu Fan<sup>1,2,3</sup></span> <span>Yong Wang<sup>2</sup></span> <span>Lei Zhou<sup>2</sup></span> <span>Jinkun Hao<sup>2</sup></span> <span>Tianyu Wang<sup>2</sup></span> <span>Yanhong Zeng<sup>2</sup></span> <span>Kecheng Zheng<sup>2,†,*</sup></span> <span>Xing Zhu<sup>2</sup></span> <span>Yujun Shen<sup>2</sup></span> <span>Zuxuan Wu<sup>1,3,*</sup></span></p>
+      <p class="roles">† Project lead <span aria-hidden="true">·</span> * Corresponding authors</p>
+      <div class="partners" role="list" aria-label="Author affiliations">
+        <div role="listitem" class="partner fudan" title="Institute of Trustworthy Embodied AI, Fudan University"><sup>1</sup><img width="588" height="200" src="assets/institutions/fudan.webp" alt="Institute of Trustworthy Embodied AI, Fudan University"></div>
+        <div role="listitem" class="partner robbyant" title="Robbyant, Ant Group"><sup>2</sup><img width="900" height="141" src="assets/institutions/robbyant.webp" alt="Robbyant, Ant Group"></div>
+        <div role="listitem" class="partner sii" title="Shanghai Innovation Institute"><sup>3</sup><img width="800" height="226" src="assets/institutions/sii.webp" alt="Shanghai Innovation Institute"></div>
+      </div>
+      <div class="resource-row" aria-label="Project resources">
+        <a class="resource" href="assets/paper/ego2dex.pdf" hidden target="_blank" rel="noopener">Paper <small>PDF</small></a>
+        <a class="resource" href="#citation" data-resource="arxiv">arXiv <span aria-hidden="true">↗</span></a>
+        <a class="resource" href="https://github.com/robbyant-research/Ego2Dex" data-resource="github" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="resource" href="#citation">BibTeX <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter wrap" id="overview" aria-labelledby="overview-title">
+    <div class="section-heading"><h2 id="overview-title">Overview</h2><p>Ego2Dex maps human hand keypoints and robot joint angles into a shared 32-dimensional space. We use this representation to pretrain a world–action model on about 2,000 hours of egocentric human demonstrations, then fine-tune it on robot demonstrations.</p></div>
+    <figure class="overview-teaser" data-teaser data-motion-state="paused">
+  <div class="teaser-canvas">
+    <img src="assets/paper/overview.webp" width="1800" height="880" alt="Egocentric demonstrations and four robot hands share a hand articulation space. Examples show real and simulated tasks. The radar chart shows success rates on three benchmarks, with π0.5 set to 1 on each axis.">
+    <video class="teaser-wall" aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-src="assets/teaser/ego-wall.mp4"></video>
+    <video class="teaser-band teaser-upper" aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-src="assets/teaser/tasks-upper.mp4"></video>
+    <video class="teaser-band teaser-lower" aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-src="assets/teaser/tasks-lower.mp4"></video>
+    <svg class="teaser-science-ink" viewBox="0 0 1800 880" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="teaser-science-windows" clipPathUnits="objectBoundingBox">
+          <rect x="0.4438903" y="0.0059172" width="0.1371571" height="0.3905325"/>
+          <rect x="0.0411471" y="0.2100592" width="0.1471322" height="0.4082840"/>
+          <rect x="0.8216958" y="0.2426036" width="0.1571072" height="0.3491124"/>
+          <rect x="0.1895262" y="0.6035503" width="0.1546135" height="0.3846154"/>
+          <rect x="0.6970075" y="0.5917160" width="0.1346633" height="0.4082840"/>
+        </clipPath>
+      </defs>
+      <path class="teaser-flow teaser-flow-input" d="M818.626,231.018 C821.626,249.018 825,255 828,273" stroke="#E87722" pathLength="1"/>
+      <path class="teaser-flow teaser-flow-output" d="M503.603,305.789 C583.603,279.789 673,292 738,307" stroke="#008FA6" pathLength="1"/>
+      <path class="teaser-flow teaser-flow-output" d="M1141.527,297.896 C1061.527,317.896 973,298 908,286" stroke="#226D94" pathLength="1"/>
+      <path class="teaser-flow teaser-flow-output" d="M625.606,432.722 C699.606,431.722 736,408 768,366" stroke="#067A8D" pathLength="1"/>
+      <path class="teaser-flow teaser-flow-output" d="M1019.616,429.727 C943.616,428.727 904,402 872,358" stroke="#225F7F" pathLength="1"/>
+      <circle class="teaser-latent-node teaser-node-input" cx="828" cy="273" r="10.3" stroke="#E87722"/>
+      <circle class="teaser-latent-node teaser-node-output" cx="738" cy="307" r="10.3" stroke="#008FA6"/>
+      <circle class="teaser-latent-node teaser-node-output" cx="908" cy="286" r="10.3" stroke="#226D94"/>
+      <circle class="teaser-latent-node teaser-node-output" cx="768" cy="366" r="10.3" stroke="#067A8D"/>
+      <circle class="teaser-latent-node teaser-node-output" cx="872" cy="358" r="10.3" stroke="#225F7F"/>
+      <svg x="1230" y="5" width="558" height="492" viewBox="0 0 680 590">
+        <g class="teaser-benchmark teaser-benchmark-1">
+          <polyline points="340,131.9352 396.506,150.1287 422.0722,200.6156"/>
+          <circle cx="340" cy="131.9352" r="6.8"/>
+          <circle cx="396.506" cy="150.1287" r="6.8"/>
+          <circle cx="422.0722" cy="200.6156" r="6.8"/>
+        </g>
+        <g class="teaser-benchmark teaser-benchmark-2">
+          <polyline points="470.7211,248 484.1579,331.2296 428,400.4205 340,419.0341"/>
+          <circle cx="470.7211" cy="248" r="6.8"/>
+          <circle cx="484.1579" cy="331.2296" r="6.8"/>
+          <circle cx="428" cy="400.4205" r="6.8"/>
+          <circle cx="340" cy="419.0341" r="6.8"/>
+        </g>
+        <g class="teaser-benchmark teaser-benchmark-3">
+          <polyline points="290.2619,334.1489 241.957,304.6051 285.8747,248 268.947,206.9775 296.3194,172.343"/>
+          <circle cx="290.2619" cy="334.1489" r="6.8"/>
+          <circle cx="241.957" cy="304.6051" r="6.8"/>
+          <circle cx="285.8747" cy="248" r="6.8"/>
+          <circle cx="268.947" cy="206.9775" r="6.8"/>
+          <circle cx="296.3194" cy="172.343" r="6.8"/>
+        </g>
+      </svg>
+    </svg>
+    <video class="teaser-science-hands" style="clip-path: url(#teaser-science-windows)" aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-src="assets/teaser-science/cross-hand-sequence.mp4"></video>
+  </div>
+  <figcaption><span>All four robot hands follow the same recorded human motion. Task clips show representative trials.</span><button type="button" class="teaser-control" data-teaser-motion hidden><span aria-hidden="true"></span><span data-teaser-label>Play motion</span></button></figcaption>
+</figure>
+    <div class="study-heading" id="cross-hand-decoding">
+      <h3 id="study-title">Cross-hand decoding</h3>
+      <fieldset class="line-radio"><legend class="sr-only">Choose a cross-hand decoding example</legend>
+        <label><input type="radio" name="hand-study-view" value="poses" checked>Pose gallery</label>
+        <label><input type="radio" name="hand-study-view" value="recording">Recorded motion</label>
+      </fieldset>
+    </div>
+    <div id="motion-example" aria-labelledby="study-title" hidden>
+      <figure class="hand-study" data-hand-study aria-label="Synchronized motion from a human demonstration">
+  <fieldset class="line-radio hand-study__clips">
+    <legend class="sr-only">Choose a recorded action</legend>
+    <label><input type="radio" name="recorded-clip" value="phone" checked>Set down a phone</label>
+    <label><input type="radio" name="recorded-clip" value="tote-bag">Pick up a tote bag</label>
+    <label><input type="radio" name="recorded-clip" value="notepad">Fit a rubber band</label>
+  </fieldset>
+  <div class="hand-study__plate">
+    <div class="hand-study__observation">
+      <div class="hand-study__photo" role="img" aria-label="Egocentric view of the phone, hands and cloth on the table"></div>
+      <span class="hand-study__name" data-camera-name>EgoDex RGB</span>
+    </div>
+    <div class="hand-study__human">
+      <div class="hand-study__pose" data-hand="0" role="img" aria-label="Recorded human right hand, 21 keypoints"></div>
+      <span class="hand-study__name">Human input</span>
+    </div>
+    <div><div class="hand-study__pose" data-hand="1" role="img" aria-label="Decoded Sharpa pose"></div><span class="hand-study__name">Sharpa</span></div>
+    <div><div class="hand-study__pose" data-hand="2" role="img" aria-label="Decoded Allegro pose"></div><span class="hand-study__name">Allegro</span></div>
+    <div><div class="hand-study__pose" data-hand="3" role="img" aria-label="Decoded Shadow pose"></div><span class="hand-study__name">Shadow</span></div>
+    <div><div class="hand-study__pose" data-hand="4" role="img" aria-label="Decoded Wuji pose"></div><span class="hand-study__name">Wuji</span></div>
+  </div>
+  <div class="hand-study__instruments">
+    <div class="hand-study__latent">
+      <span>32D latent <i>μ</i></span>
+      <svg class="hand-study__plot" viewBox="0 0 320 88" preserveAspectRatio="none" role="img" aria-label="32 components of the current human posterior mean">
+        <line x1="0" y1="44" x2="320" y2="44"></line>
+      </svg>
+    </div>
+    <div class="hand-study__transport">
+      <button type="button" data-play aria-label="Play hand motion" title="Play hand motion"><span data-icon aria-hidden="true"></span><span data-label>Play</span></button>
+      <input type="range" min="0" max="32" step="1" value="0" aria-label="Pose sequence frame">
+      <output aria-live="off" aria-label="Current pose frame">01 / 33</output>
+    </div>
+  </div>
+  <figcaption><span data-clip-caption>The right hand opens as the phone is set down.</span> The camera view updates every four hand poses.</figcaption>
+</figure>
+    </div>
+    <div id="static-examples" aria-labelledby="study-title">
+<figure class="pose-gallery" data-pose-gallery data-category="pinch" aria-label="Cross-hand pose comparisons">
+  <fieldset class="pose-gallery__types">
+    <legend class="sr-only">Choose a pose type</legend>
+    <label><input type="radio" name="pose-category" value="pinch" checked>Pinch</label>
+    <label><input type="radio" name="pose-category" value="envelope">Envelope</label>
+    <label><input type="radio" name="pose-category" value="open">Open</label>
+    <label><input type="radio" name="pose-category" value="small_gap">Small gap</label>
+    <label><input type="radio" name="pose-category" value="other">Other</label>
+  </fieldset>
+  <table class="pose-gallery__matrix" role="table">
+    <caption class="sr-only">Three pinch poses, each shown on a human hand and decoded onto four robot hands.</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">Human input</th>
+        <th scope="col" role="columnheader">Sharpa</th>
+        <th scope="col" role="columnheader">Allegro</th>
+        <th scope="col" role="columnheader">Shadow</th>
+        <th scope="col" role="columnheader">Wuji</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader"><span class="pose-gallery__mesh" role="img" aria-label="The first human pose"></span></th>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Sharpa decoding of the first pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Allegro decoding of the first pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Shadow decoding of the first pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Wuji decoding of the first pose"></span></td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader"><span class="pose-gallery__mesh" role="img" aria-label="The second human pose"></span></th>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Sharpa decoding of the second pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Allegro decoding of the second pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Shadow decoding of the second pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Wuji decoding of the second pose"></span></td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader"><span class="pose-gallery__mesh" role="img" aria-label="The third human pose"></span></th>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Sharpa decoding of the third pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Allegro decoding of the third pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Shadow decoding of the third pose"></span></td>
+        <td role="cell"><span class="pose-gallery__mesh" role="img" aria-label="Wuji decoding of the third pose"></span></td>
+      </tr>
+    </tbody>
+  </table>
+  <figcaption>Each human pose is encoded once. All four robot hands are decoded from that latent and rendered at a common physical scale.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="chapter wrap" id="architecture" aria-labelledby="architecture-title">
+    <div class="section-heading"><h2 id="architecture-title">Architecture</h2><p>Each hand has its own encoder and decoder. With the Articulation VAE frozen, the policy jointly predicts future visual latents, relative wrist motion and hand articulation.</p></div>
+    <div class="edxc" data-architecture aria-label="Ego2Dex architecture">
+<div class="ac-controls">
+<div class="ac-tabs" role="tablist" aria-label="Model stage">
+<button type="button" class="ac-tab" role="tab" id="edxc-tab-vae" aria-controls="edxc-pane-vae" aria-selected="true" tabindex="0" data-stage="vae">Shared articulation</button>
+<button type="button" class="ac-tab" role="tab" id="edxc-tab-ego" aria-controls="edxc-pane-ego" aria-selected="false" tabindex="-1" data-stage="ego">Ego pretraining</button>
+<button type="button" class="ac-tab" role="tab" id="edxc-tab-robot" aria-controls="edxc-pane-robot" aria-selected="false" tabindex="-1" data-stage="robot">Robot post-training</button>
+<button type="button" class="ac-tab" role="tab" id="edxc-tab-infer" aria-controls="edxc-pane-infer" aria-selected="false" tabindex="-1" data-stage="infer">Inference</button>
+</div>
+<button type="button" class="ac-motion" data-paused="false" aria-label="Pause diagram motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ac-pause-icon" d="M3 2.5h3v11H3zm7 0h3v11h-3z"/><path class="ac-play-icon" d="m4 2 9 6-9 6z"/></svg><span>Pause</span></button>
+</div>
+<div class="ac-panel" id="edxc-pane-vae" role="tabpanel" tabindex="0" aria-labelledby="edxc-tab-vae">
+<div class="ac-route-view">
+  <div class="ac-route"><h3>Articulation VAE</h3>
+    <div class="ac-pipeline">
+    <div class="ac-node" data-node="source" data-kind="human">
+  <span class="ac-math" aria-hidden="true">E<sub data-hand-sub>human</sub></span>
+  <span class="ac-node-label"><strong data-hand-name>Human</strong> encoder</span>
+</div>
+    <i class="ac-wire" aria-hidden="true"></i>
+    <div class="ac-node ac-latent"><span class="ac-math" aria-hidden="true">z</span><span class="ac-node-label">32D hand latent</span></div>
+    <i class="ac-wire ac-wire-second" aria-hidden="true"></i>
+    <div class="ac-node" data-node="target" data-kind="robot">
+  <span class="ac-math" aria-hidden="true">D<sub data-hand-sub>sharpa</sub></span>
+  <span class="ac-node-label"><strong data-hand-name>Sharpa</strong> decoder</span>
+</div>
+    </div>
+    <p class="ac-route-detail" aria-live="polite" aria-atomic="true">Encode 21 wrist-local 3D keypoints, then decode the latent into Sharpa joint angles.</p>
+  </div>
+  <div class="ac-route-table">
+    <p class="ac-matrix-head">Select a training route</p>
+    <table class="ac-matrix" aria-label="Choose a source encoder and target decoder"><thead><tr><th scope="col">From / To</th>
+<th scope="col">Human</th>
+<th scope="col">Sharpa</th>
+<th scope="col">Allegro</th>
+<th scope="col">Shadow</th>
+<th scope="col">Wuji</th>
+</tr></thead><tbody>
+<tr><th scope="row">Human</th>
+<td><button type="button" tabindex="-1" data-from="Human" data-to="Human" data-route="self" aria-label="Human to Human, self-reconstruction" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="0" data-from="Human" data-to="Sharpa" data-route="cross" aria-label="Human to Sharpa, cross-hand decoding" aria-pressed="true"></button></td>
+<td><button type="button" tabindex="-1" data-from="Human" data-to="Allegro" data-route="cross" aria-label="Human to Allegro, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Human" data-to="Shadow" data-route="cross" aria-label="Human to Shadow, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Human" data-to="Wuji" data-route="cross" aria-label="Human to Wuji, cross-hand decoding" aria-pressed="false"></button></td>
+</tr>
+<tr><th scope="row">Sharpa</th>
+<td><span class="ac-unused" aria-label="Unused route">–</span></td>
+<td><button type="button" tabindex="-1" data-from="Sharpa" data-to="Sharpa" data-route="self" aria-label="Sharpa to Sharpa, self-reconstruction" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Sharpa" data-to="Allegro" data-route="cross" aria-label="Sharpa to Allegro, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Sharpa" data-to="Shadow" data-route="cross" aria-label="Sharpa to Shadow, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Sharpa" data-to="Wuji" data-route="cross" aria-label="Sharpa to Wuji, cross-hand decoding" aria-pressed="false"></button></td>
+</tr>
+<tr><th scope="row">Allegro</th>
+<td><span class="ac-unused" aria-label="Unused route">–</span></td>
+<td><button type="button" tabindex="-1" data-from="Allegro" data-to="Sharpa" data-route="cross" aria-label="Allegro to Sharpa, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Allegro" data-to="Allegro" data-route="self" aria-label="Allegro to Allegro, self-reconstruction" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Allegro" data-to="Shadow" data-route="cross" aria-label="Allegro to Shadow, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Allegro" data-to="Wuji" data-route="cross" aria-label="Allegro to Wuji, cross-hand decoding" aria-pressed="false"></button></td>
+</tr>
+<tr><th scope="row">Shadow</th>
+<td><span class="ac-unused" aria-label="Unused route">–</span></td>
+<td><button type="button" tabindex="-1" data-from="Shadow" data-to="Sharpa" data-route="cross" aria-label="Shadow to Sharpa, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Shadow" data-to="Allegro" data-route="cross" aria-label="Shadow to Allegro, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Shadow" data-to="Shadow" data-route="self" aria-label="Shadow to Shadow, self-reconstruction" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Shadow" data-to="Wuji" data-route="cross" aria-label="Shadow to Wuji, cross-hand decoding" aria-pressed="false"></button></td>
+</tr>
+<tr><th scope="row">Wuji</th>
+<td><span class="ac-unused" aria-label="Unused route">–</span></td>
+<td><button type="button" tabindex="-1" data-from="Wuji" data-to="Sharpa" data-route="cross" aria-label="Wuji to Sharpa, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Wuji" data-to="Allegro" data-route="cross" aria-label="Wuji to Allegro, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Wuji" data-to="Shadow" data-route="cross" aria-label="Wuji to Shadow, cross-hand decoding" aria-pressed="false"></button></td>
+<td><button type="button" tabindex="-1" data-from="Wuji" data-to="Wuji" data-route="self" aria-label="Wuji to Wuji, self-reconstruction" aria-pressed="false"></button></td>
+</tr>
+</tbody></table>
+    <p class="ac-legend"><span><i class="ac-self-mark" aria-hidden="true"></i>5 self-reconstruction</span><span><i aria-hidden="true"></i>16 cross-hand</span></p>
+  </div>
+</div>
+</div>
+<div class="ac-panel" id="edxc-pane-ego" role="tabpanel" tabindex="0" aria-labelledby="edxc-tab-ego" hidden>
+<p class="ac-context"><b>Conditioning</b><span>Current RGB</span><span>Language</span></p>
+<div class="ac-dual">
+<div class="ac-lane ac-world">
+  <div class="ac-inlet"><b>Ego video</b><small>Clean prefix + noisy future latents</small></div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-expert">Video DiT</div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-outlet"><b>Future visual latents</b><small>Two latent frames</small></div>
+</div>
+<div class="ac-attention"><span>Joint self-attention</span></div>
+<div class="ac-lane ac-action">
+  <div class="ac-inlet"><b>Human motion</b><small>Noisy wrist-pose offsets and hand latents</small></div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-expert">Action DiT</div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-outlet"><b>Action chunk</b><small>32 steps · 9D wrist pose + 32D hand latent per hand</small></div>
+</div>
+
+</div>
+<p class="ac-protocol">The frozen human encoder supplies the hand-latent targets for egocentric pretraining.</p>
+</div>
+<div class="ac-panel" id="edxc-pane-robot" role="tabpanel" tabindex="0" aria-labelledby="edxc-tab-robot" hidden>
+<p class="ac-context"><b>Conditioning</b><span>Current RGB</span><span>Language</span><span>Measured robot state</span></p>
+<div class="ac-dual">
+<div class="ac-lane ac-world">
+  <div class="ac-inlet"><b>Robot video</b><small>Clean prefix + noisy future latents</small></div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-expert">Video DiT</div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-outlet"><b>Future visual latents</b><small>Two latent frames</small></div>
+</div>
+<div class="ac-attention"><span>Joint self-attention</span></div>
+<div class="ac-lane ac-action">
+  <div class="ac-inlet"><b>Robot commands</b><small>Noisy wrist-pose offsets and hand latents</small></div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-expert">Action DiT</div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-outlet"><b>Action chunk</b><small>32 steps · 9D wrist pose + 32D hand latent per hand</small></div>
+</div>
+
+</div>
+<p class="ac-protocol">The target-hand encoder supplies hand-latent targets. Measured wrist poses and finger joint angles condition both streams.</p>
+</div>
+<div class="ac-panel" id="edxc-pane-infer" role="tabpanel" tabindex="0" aria-labelledby="edxc-tab-infer" hidden>
+<p class="ac-context"><b>Conditioning</b><span>Current RGB</span><span>Language</span><span>Measured robot state</span></p>
+<div class="ac-dual">
+<div class="ac-lane ac-world">
+  <div class="ac-inlet"><b>Current image</b><small>Clean prefix + future noise</small></div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-expert">Video DiT</div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-outlet"><b>Future visual latents</b><small>Two latent frames</small></div>
+</div>
+<div class="ac-attention"><span>Joint self-attention</span></div>
+<div class="ac-lane ac-action">
+  <div class="ac-inlet"><b>Action noise</b><small>32 future action steps</small></div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-expert">Action DiT</div>
+  <i class="ac-vwire" aria-hidden="true"></i>
+  <div class="ac-outlet"><b>Action chunk</b><small>Relative wrist poses + hand latents</small></div>
+</div>
+<div class="ac-command">Joint commands + wrist pose targets</div>
+</div>
+<p class="ac-protocol">Both streams are denoised together. The target-hand decoder predicts joint commands. Each wrist offset is applied to the wrist pose measured at the start of the chunk.</p>
+</div>
+</div>
+  </section>
+
+  <section class="chapter wrap" id="results" aria-labelledby="results-title">
+    <div class="section-heading"><h2 id="results-title">Results</h2><p>With egocentric policy pretraining, mean success across five real-world tasks rises from <strong>18% to 45%</strong>. Both policies use the same frozen Articulation VAE.</p></div>
+    <table class="results-table">
+      <caption class="sr-only">Overall success rates with and without egocentric pretraining</caption>
+      <thead><tr><th scope="col">Evaluation</th><th scope="col">No ego pretraining</th><th scope="col">Ego-pretrained</th><th scope="col">Gain</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Real world <small>5 tasks · 20 trials each</small></th><td>18.0%</td><td>45.0%</td><td>+27.0 pp</td></tr>
+        <tr><th scope="row">DexJoCo <small>11 tasks × 3 evaluation conditions</small></th><td>51.5%</td><td>57.8%</td><td>+6.3 pp</td></tr>
+        <tr><th scope="row">Bench2Dex <small>8 task–embodiment settings × 4 evaluation conditions</small></th><td>28.1%</td><td>32.7%</td><td>+4.6 pp</td></tr>
+        <tr><th scope="row">BiDex-100 <small>106 tasks · strict success</small></th><td>27.16%</td><td>31.31%</td><td>+4.15 pp</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter wrap" id="film" aria-labelledby="film-title">
+    <div class="section-heading film-heading"><h2 id="film-title">Project film</h2><span>03:41</span></div>
+    <video class="project-film" controls playsinline preload="none" poster="assets/film/poster.webp" aria-label="Ego2Dex project film"><source src="assets/film/ego2dex.mp4" type="video/mp4"></video>
+  </section>
+
+  <section class="chapter wrap" id="citation" aria-labelledby="citation-title">
+    <div class="citation-head"><h2 id="citation-title">BibTeX</h2><div><button type="button" data-download>Download .bib</button><button type="button" data-copy>Copy BibTeX</button></div></div>
+    <p id="citation-preview" class="citation-status">Preview citation · arXiv ID pending</p>
+    <pre class="bib"><code id="bibtex-entry">Ego2Dex: Learning Dexterous Manipulation through Shared Human–Robot Hand Latents</code></pre>
+    <p aria-live="polite" class="copy-status" data-citation-status></p>
+  </section>
+</main>
+<footer class="wrap site-footer"><span>Ego2Dex</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="release-dialog" aria-labelledby="release-title"><div class="dialog-top"><h2 id="release-title">Project resources</h2><button type="button" aria-label="Close" data-close autofocus>×</button></div><p data-release-status></p><a data-release-next href="#citation">View citation</a></dialog>
+</body></html>
