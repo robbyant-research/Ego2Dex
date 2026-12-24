@@ -2,59 +2,10 @@
   "use strict";
 
   const publication = window.Ego2DexPublication;
-  const dialog = document.getElementById("release-dialog");
-  const resourceInfo = {
-    arxiv: {
-      url: publication.arxivUrl,
-      title: "arXiv preprint",
-      status: "The arXiv record will be linked here when the preprint is posted.",
-      next: "Read the manuscript",
-      href: "assets/paper/ego2dex.pdf"
-    },
-    github: {
-      url: publication.githubUrl,
-      title: "Code on GitHub",
-      status: "The project repository will be linked here when the code is released.",
-      next: "Explore the architecture",
-      href: "#architecture"
-    }
-  };
-
   for (const link of document.querySelectorAll("[data-resource]")) {
-    const info = resourceInfo[link.dataset.resource];
-    if (info.url) {
-      link.href = info.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      continue;
-    }
-    link.setAttribute("aria-haspopup", "dialog");
-    link.title = info.title + " · link pending";
-    link.addEventListener("click", (event) => {
-      if (typeof dialog.showModal !== "function") return;
-      event.preventDefault();
-      dialog.querySelector("h2").textContent = info.title;
-      dialog.querySelector("[data-release-status]").textContent = info.status;
-      const next = dialog.querySelector("[data-release-next]");
-      next.textContent = info.next;
-      next.href = info.href;
-      if (info.href.endsWith(".pdf")) {
-        next.target = "_blank";
-        next.rel = "noopener";
-      } else {
-        next.removeAttribute("target");
-      }
-      dialog.showModal();
-    });
+    const url = publication[link.dataset.resource + "Url"];
+    if (url) link.href = url;
   }
-  dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
-  dialog.querySelector("[data-release-next]").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-  });
 
   const motionExample = document.getElementById("motion-example");
   const staticExamples = document.getElementById("static-examples");
@@ -71,24 +22,7 @@
 
   const bib = document.getElementById("bibtex-entry");
   const citationMessage = document.querySelector("[data-citation-status]");
-  const arxivId = (publication.arxivUrl.match(/\/(?:abs|pdf)\/(\d{4}\.\d{4,5}(?:v\d+)?)/) || [])[1];
-  const bibFields = [
-    "  title  = {" + publication.title.replace("Ego2Dex:", "{Ego2Dex}:").replace("–", "--") + "}",
-    "  author = {" + publication.authors.join(" and ") + "}",
-    "  year   = {" + publication.year + "}"
-  ];
-  if (arxivId) {
-    bibFields.push("  eprint = {" + arxivId + "}", "  archivePrefix = {arXiv}");
-  }
-  if (publication.arxivUrl) {
-    bibFields.push("  url    = {" + publication.arxivUrl + "}");
-  } else {
-    bibFields.push("  note   = {Manuscript. arXiv identifier pending.}");
-  }
-  const explicitBib = publication.bibtex.trim();
-  const bibtex = explicitBib || ("@misc{" + publication.citationKey + ",\n" + bibFields.join(",\n") + "\n}");
-  bib.textContent = bibtex;
-  if (explicitBib || publication.arxivUrl) document.getElementById("citation-preview").hidden = true;
+  const bibtex = bib.textContent.trim();
 
   function selectEntry() {
     const selection = window.getSelection();

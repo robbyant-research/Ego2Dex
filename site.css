@@ -92,15 +92,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .citation-head { margin-bottom: 12px; align-items: end; }.citation-head>div { display: flex; gap: 16px; }
 .citation-head button { border: 0; border-bottom: 1px solid #9aa3a5; background: transparent; color: #39474a; padding: 4px 0; font-size: .84rem; }
 .citation-head button:hover { color: #126d9d; border-color: currentColor; }
-.citation-status,.copy-status { font-size: .8rem; color: #5d696b; margin: 0; }.copy-status:not(:empty) { padding-top: 8px; }
+.copy-status { font-size: .8rem; color: #5d696b; margin: 0; }.copy-status:not(:empty) { padding-top: 8px; }
 .bib { margin: 17px 0 0; padding: 15px 18px; white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f5f4; color: #394341; font: .84rem/1.6 var(--mono); }
 .site-footer { border-top: 1px solid var(--line); padding-block: 17px; display: flex; align-items: center; justify-content: space-between; font-size: .8rem; color: #536063; }
 .site-footer span { font-weight: 630; }.site-footer a { text-decoration: none; }.site-footer a:hover { text-decoration: underline; }
-#release-dialog { width: min(400px,calc(100vw - 36px)); color: var(--ink); border: 1px solid #aeb9bb; padding: 24px; }
-#release-dialog::backdrop { background: #16212577; }.dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.dialog-top h2 { font: 500 1.8rem/1.1 var(--serif); margin: 0; letter-spacing: -.035em; }
-.dialog-top button { border: 0; background: transparent; padding: 0 5px; color: var(--ink); font: 24px/1.25 var(--sans); }
-#release-dialog p { margin: 13px 0 16px; color: var(--muted); }#release-dialog a { font-size: .9rem; }
 @media (max-width: 760px) {
   html { scroll-padding-top: 64px; }.nav-inner { height: 56px; }
   .opening { height: clamp(430px,70svh,690px); min-height: 430px; }
